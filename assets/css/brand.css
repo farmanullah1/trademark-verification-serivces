@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: var(--bs-dark);
+    --ink-soft: var(--bs-body-color);
+    --ink-soft-bg: var(--bs-secondary-bg);
+    --muted: var(--bs-secondary-color);
+    --line: var(--bs-border-color);
+    --surface: var(--bs-body-bg);
+    --surface-alt: var(--bs-tertiary-bg);
+    --amber: var(--bs-success);
+    --amber-soft: var(--bs-success-bg-subtle);
+    --amber-dark: var(--bs-success-text-emphasis);
+
+    --font-display: "Outfit", system-ui, sans-serif;
+    --font-body: "Outfit", system-ui, sans-serif;
+
+    /* Legacy aliases */
+    --primary: var(--bs-success);
+    --secondary: var(--bs-dark);
+    --accent: var(--bs-success);
+    --accent-soft: var(--bs-success-bg-subtle);
+    --bg-light: var(--bs-light);
+    --bg-gray: var(--bs-tertiary-bg);
+    --dark: var(--bs-dark);
+    --black: var(--bs-dark);
+    --text-color: var(--bs-body-color);
+    --font-heading: "Outfit", sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink-soft);
+    background: var(--surface-alt);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    color: var(--ink);
+}
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    line-height: 0;
+}
+
+.site-logo:hover {
+    text-decoration: none;
+    opacity: 0.92;
+}
+
+.site-logo-img {
+    height: 48px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar-brand .site-logo-img {
+    height: 100px;
+    max-width: 100%;
+}
+
+.offcanvas-header .site-logo-img {
+    height: 40px;
+    max-width: 180px;
+}
+
+.site-footer .site-logo-img {
+    height: auto;
+    max-width: 250px;
+    /* filter: brightness(100) invert(0); */
+}
+
+.header-top {
+    background: var(--ink);
+}
+
+.header-top .navtop a {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.header-top .navtop a:hover {
+    color: var(--amber);
+}
+
+.theme-btn,
+.btn.theme-btn {
+    background: var(--amber) !important;
+    border-color: var(--amber) !important;
+    color: #fff !important;
+}
+
+.theme-btn:hover,
+.btn.theme-btn:hover {
+    background: var(--amber-dark) !important;
+    border-color: var(--amber-dark) !important;
+    color: #fff !important;
+}
+
+.blue_text,
+.text-tm-blue {
+    color: var(--amber) !important;
+}
+
+.bg_blue_heading,
+.hero_section .bg_blue_heading {
+    background: var(--amber) !important;
+}
+
+.navbar {
+    border-bottom: 1px solid var(--line);
+}
+
+/* ── Upgraded Two-Column Hero Section Styling ── */
+
+.hero_section .row {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-graphic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-graphic svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Glassmorphism search card */
+.hero-search-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.65) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 2.75rem 2.25rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    position: relative;
+    z-index: 10;
+}
+
+/* Nested search bar pill wrapper */
+.search-bar-nested {
+    width: 100%;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 50px;
+    padding: 0.35rem 0.35rem 0.35rem 1.25rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    border: 2px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--amber);
+    box-shadow: 0 4px 20px rgba(var(--bs-success-rgb), 0.25);
+}
+
+.search-icon-left {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.05rem;
+    color: #94a3b8;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.nested-srch {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-left: 2rem !important;
+    padding-right: 0.5rem !important;
+    height: 44px;
+    font-size: 0.95rem;
+    color: #1e293b !important;
+    font-weight: 500;
+}
+
+.nested-srch::placeholder {
+    color: #94a3b8;
+    opacity: 0.85;
+}
+
+.nested-srch-btn {
+    background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 50px !important;
+    padding: 0 1.75rem !important;
+    height: 44px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    box-shadow: 0 4px 12px rgba(var(--bs-success-rgb), 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    flex-shrink: 0;
+}
+
+.nested-srch-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 18px rgba(var(--bs-success-rgb), 0.45) !important;
+}
+
+/* Bullet-style compliance disclaimer box at the bottom of hero */
+.hero-disclaimer-box {
+    background: rgba(248, 250, 252, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    margin-top: 1rem;
+    position: relative;
+    z-index: 5;
+}
+
+.disclaimer-list {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+}
+
+.disclaimer-list li {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #334155;
+    font-weight: 500;
+    margin-bottom: 0.65rem;
+    text-align: left;
+}
+
+.disclaimer-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .hero-search-card {
+        padding: 2rem 1.5rem;
+        margin-top: 1rem;
+    }
+    
+    .hero-disclaimer-box {
+        margin-top: 2rem;
+        padding: 1.25rem 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .search-input-wrapper {
+        padding-left: 0.85rem;
+    }
+    
+    .nested-srch {
+        padding-left: 1.45rem !important;
+        font-size: 0.85rem !important;
+        height: 40px;
+    }
+    
+    .nested-srch-btn {
+        padding: 0 1.15rem !important;
+        font-size: 0.85rem !important;
+        height: 40px;
+    }
+}

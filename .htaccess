@@ -1,0 +1,38 @@
+RewriteEngine On
+
+# Remove double slashes
+RewriteCond %{THE_REQUEST} //
+RewriteRule ^.*$ $0 [R=302,L,NE]
+
+# Redirect index.php to directory root
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
+RewriteRule ^index\.php$ ./ [R=301,L]
+
+# Redirect visible .php URLs to extensionless (never for /form/ — keeps POST working)
+RewriteCond %{REQUEST_URI} !/form/ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Serve extensionless page URLs as .php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Legacy .html → extensionless
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html[\s?] [NC]
+RewriteRule ^ %1 [R=301,L,NE]
+
+# Legacy service URLs → current pages
+RewriteRule ^trademark-registration/?$ trademark-refiling [R=301,L]
+RewriteRule ^comprehensive-search/?$ ./ [R=301,L]
+RewriteRule ^trademark-services/?$ additional-trademark-classification [R=301,L]
+RewriteRule ^trademark-international/?$ ./ [R=301,L]
+
+# HTTPS on production only (skip localhost)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^localhost(:\d+)?$ [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 404.php

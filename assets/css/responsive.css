@@ -1,0 +1,140 @@
+/* Responsive navbar styling moved to modern-ui.css to prevent styles conflicts */
+
+@media (max-width: 992px) {
+    .hero_section {
+        min-height: auto;
+        padding: 3.5rem 0 5rem;
+    }
+
+    .hero_section .heading h1 {
+        font-size: 2rem;
+    }
+
+    .banner_search {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    .flex_search {
+        flex-direction: column;
+    }
+
+    .flex_search .btn {
+        width: 100% !important;
+    }
+
+    .counter_section {
+        margin-top: -2rem;
+    }
+
+    .counter_section .row {
+        padding: 1.5rem 0.5rem;
+        border-radius: 16px;
+    }
+
+    .counter {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .border_right {
+        border-right: none !important;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 1.5rem;
+    }
+
+    .similar_search_content h2 {
+        font-size: 1.75rem;
+    }
+
+    .similar_search_content {
+        margin: 2rem 0;
+    }
+
+    .image_absolute {
+        display: none;
+    }
+
+    .logo_card {
+        margin-bottom: 1rem;
+    }
+
+    .attorney {
+        position: relative;
+        top: 0;
+    }
+
+    .attorney_inner {
+        padding: 1.5rem;
+    }
+
+    .faq {
+        margin-top: 0;
+    }
+
+    .site-footer .footer_links {
+        align-items: flex-start;
+    }
+
+    .comp_search .flex_search .input_field {
+        width: 100%;
+    }
+
+    .comp_search .flex_search .btn {
+        width: 100% !important;
+        margin: 0 auto;
+    }
+
+    .pkg_card.card {
+        margin-bottom: 1.25rem;
+    }
+
+    .comp_search_table {
+        display: none;
+    }
+
+    .trademark_services {
+        display: none;
+    }
+
+    .card_border {
+        margin: 0.5rem;
+    }
+
+    .countries_sec img {
+        margin: 1.25rem 0;
+    }
+
+    .mmpopup .centercont h3 span {
+        font-size: 1.25rem !important;
+    }
+
+    .get_in_touch {
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .popupmain {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    section {
+        padding: 3rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-top .navtop {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .header-top .navtop a {
+        font-size: 0.72rem;
+    }
+
+    .section-badge {
+        font-size: 0.7rem;
+    }
+}
